@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11131b"><title>Sticker Studio</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar"><a class="brand" href="#"><span class="brand-icon">✦</span><span>STICKER<span class="brand-accent">STUDIO</span></span></a><div class="top-actions"><span class="status-dot"></span><span id="userLabel">CREATOR SPACE</span></div></header>
+  <main>
+    <section class="hero"><div><div class="eyebrow">YOUR CHARACTER LAB</div><h1>Создай персонажа.<br><em>Вырази себя.</em></h1><p>Собери собственный аниме-образ и преврати его в стикеры для Telegram.</p></div><div class="hero-orbit"><div class="orbit-ring"></div><div class="orbit-star">✦</div><div class="hero-face">♡</div></div></section>
+    <section class="workspace">
+      <div class="preview-panel">
+        <div class="panel-top"><div><span class="eyebrow">LIVE PREVIEW</span><h2>Твой персонаж</h2></div><span class="live-pill"><i></i> LIVE</span></div>
+        <div class="canvas-wrap"><div class="canvas-grid"></div><img id="preview" alt="Предпросмотр персонажа" class="character-preview"><div id="previewFallback" class="preview-fallback">✦</div></div>
+        <div class="preview-footer"><input id="characterName" maxlength="48" value="Мой персонаж" aria-label="Имя персонажа"><button id="saveBtn" class="primary-btn">Сохранить образ <span>↗</span></button></div>
+      </div>
+      <div class="editor-panel">
+        <div class="panel-top"><div><span class="eyebrow">CHARACTER BUILDER</span><h2>Настрой внешность</h2></div><button id="resetBtn" class="icon-btn" title="Сбросить">↺</button></div>
+        <div class="category-tabs" id="categoryTabs"></div>
+        <div class="editor-content"><div class="option-heading"><div><b id="categoryTitle">Волосы</b><small>Выбери элемент и оттенок</small></div><span class="count" id="optionCount">01</span></div><div id="options" class="options"></div>
+          <div class="color-heading">ЦВЕТ ЭЛЕМЕНТА</div><div id="colors" class="colors"></div>
+        </div>
+        <div class="editor-bottom"><span id="saveState">Изменения не сохранены</span><button id="renderBtn" class="secondary-btn">Создать стикер <span>✦</span></button></div>
+      </div>
+    </section>
+    <section class="lower-grid">
+      <article class="feature-card"><div class="feature-icon">◈</div><div class="eyebrow">MY CREATIONS</div><h3>Мои персонажи</h3><p>Сохраняй образы и возвращайся к редактированию.</p><div id="characters" class="saved-list"><span class="muted">Загрузка персонажей…</span></div></article>
+      <article class="feature-card pack-card"><div class="feature-icon">✧</div><div class="eyebrow">STICKER EXPORT</div><h3>Твой первый стикер</h3><p>Экспортируй образ в WebP и добавь его в Telegram.</p><div id="exportStatus" class="export-status">Сначала сохрани персонажа.</div><a id="telegramStickerLink" class="primary-btn disabled" target="_blank" rel="noopener">Добавить в Telegram ↗</a></article>
+    </section>
+    <section class="library-note"><span>✦</span><div><b>Studio Library</b><p>Сейчас подключена демонстрационная библиотека. Новые оригинальные SVG/Spine-ресурсы добавляются через каталог assets.</p></div></section>
+  </main>
+  <nav class="bottom-nav"><button class="nav-active"><span>✦</span>Редактор</button><button id="myCharactersNav"><span>◈</span>Персонажи</button><button id="exportNav"><span>▣</span>Экспорт</button></nav>
+  <div id="toast" class="toast" role="status"></div>
+</div>
+<script src="/studio.js"></script>
+</body></html>
