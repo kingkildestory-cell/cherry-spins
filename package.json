@@ -1,0 +1,19 @@
+{
+  "name": "telegram-sticker-studio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Telegram Mini App anime character and sticker creator",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development DEV_AUTH=true node --watch server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2",
+    "sharp": "^0.33.5"
+  }
+}
