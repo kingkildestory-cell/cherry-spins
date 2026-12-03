@@ -1,1 +1,106 @@
-
+{
+  "version": 1,
+  "description": "Starter anime chibi asset catalog. Replace these original SVG parts with licensed production artwork.",
+  "parts": [
+    {
+      "category": "body",
+      "label": "Тело",
+      "z": 10,
+      "file": "body.svg",
+      "colorable": false,
+      "options": [
+        {
+          "id": "body_base",
+          "label": "Базовое тело"
+        }
+      ]
+    },
+    {
+      "category": "hair_back",
+      "label": "Задние волосы",
+      "z": 20,
+      "file": "hair_back.svg",
+      "colorable": true,
+      "options": [
+        {
+          "id": "hair_back_long",
+          "label": "Длинные волосы"
+        }
+      ]
+    },
+    {
+      "category": "face",
+      "label": "Лицо",
+      "z": 30,
+      "file": "face.svg",
+      "colorable": false,
+      "options": [
+        {
+          "id": "face_round",
+          "label": "Круглое лицо"
+        }
+      ]
+    },
+    {
+      "category": "eyes",
+      "label": "Глаза",
+      "z": 40,
+      "file": "eyes.svg",
+      "colorable": false,
+      "options": [
+        {
+          "id": "eyes_blue",
+          "label": "Голубые глаза"
+        }
+      ]
+    },
+    {
+      "category": "mouth",
+      "label": "Рот и румянец",
+      "z": 50,
+      "file": "mouth.svg",
+      "colorable": false,
+      "options": [
+        {
+          "id": "mouth_smile",
+          "label": "Лёгкая улыбка"
+        }
+      ]
+    },
+    {
+      "category": "hair_front",
+      "label": "Передние волосы",
+      "z": 60,
+      "file": "hair_front.svg",
+      "colorable": true,
+      "options": [
+        {
+          "id": "hair_front_bangs",
+          "label": "Чёлка"
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "body": "body_base",
+    "hair_back": {
+      "id": "hair_back_long",
+      "color": "#8E79D6"
+    },
+    "face": "face_round",
+    "eyes": "eyes_blue",
+    "mouth": "mouth_smile",
+    "hair_front": {
+      "id": "hair_front_bangs",
+      "color": "#8E79D6"
+    }
+  },
+  "colors": [
+    "#8E79D6",
+    "#E7A1BD",
+    "#6E9FD5",
+    "#3A3548",
+    "#F1C56E",
+    "#FFFFFF"
+  ]
+}

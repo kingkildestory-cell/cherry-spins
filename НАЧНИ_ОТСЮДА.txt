@@ -1,0 +1,22 @@
+ГОТОВЫЙ НАБОР CHERRY SPINS + STARTER STICKER STUDIO
+
+ВАЖНО: это стартовая версия редактора, а не полный аналог EmoteLab. В ней есть базовый каталог SVG-деталей, сохранение персонажей, серверный рендер WebP и пробная публикация одного статического стикера. Анимация WEBM/TGS, полноценные наборы, Telegram Stars и расширенная библиотека персонажей ещё не реализованы.
+
+КАК ПЕРЕНЕСТИ В GITHUB:
+1. Сначала скачайте резервную копию текущего репозитория (Code -> Download ZIP).
+2. Распакуйте этот архив на компьютере.
+3. Откройте папку cherry-spins-ready. Именно её содержимое (server.js, package.json, character-server.js, public и остальные файлы) должно лежать в корне GitHub-репозитория, НЕ сама папка cherry-spins-ready.
+4. В GitHub откройте репозиторий -> Add file -> Upload files.
+5. Перетащите содержимое cherry-spins-ready в окно загрузки, включая папку public целиком. Подтвердите замену совпадающих файлов и нажмите Commit changes.
+6. Проверьте, что в корне GitHub видны server.js, package.json, character-server.js, а внутри public/assets есть manifest.json и папка parts с шестью SVG.
+7. Пока НЕ запускайте Deploy, пока не настроены переменные окружения и постоянный диск для data/.
+
+ДЕПЛОЙ:
+- Build Command: npm install
+- Start Command: npm start
+- Node.js: 20+ (рекомендуется 22)
+- Нужны BOT_TOKEN, BOT_USERNAME, WEBAPP_URL, ADMIN_TOKEN.
+- Не публикуйте .env и не включайте DEV_AUTH=true на production.
+- На Render настройте Persistent Disk для папки data/ и сделайте резервную копию SQLite перед обновлением.
+
+Если GitHub не позволяет удобно загрузить папки через браузер, используйте GitHub Desktop: Clone repository -> скопируйте содержимое cherry-spins-ready в локальную папку репозитория с заменой файлов -> Commit to main -> Push origin.

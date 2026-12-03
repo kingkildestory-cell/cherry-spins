@@ -18,10 +18,11 @@ function xmlEscape(s) {
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&apos;"
   })[c]);
 }
-function assetSvg(assetId, color) {
+function assetSvg(category, assetId, color) {
   const manifest = readManifest();
-  const asset = manifest.parts.find(x => x.id === assetId);
-  if (!asset) throw new Error(`Unknown asset: ${assetId}`);
+  const asset = manifest.parts.find(x => x.category === category);
+  const option = asset?.options.find(x => x.id === assetId);
+  if (!asset || !option) throw new Error(`Unknown asset: ${category}/${assetId}`);
   const file = path.join(ASSET_DIR, asset.file);
   let svg = fs.readFileSync(file, "utf8");
   if (color && asset.colorable) svg = svg.replaceAll("currentColor", xmlEscape(color));
@@ -36,7 +37,7 @@ function makeSvg(parts) {
     if (!chosen) continue;
     const id = typeof chosen === "string" ? chosen : chosen.id;
     const color = typeof chosen === "object" ? chosen.color : null;
-    const svg = assetSvg(id, color);
+    const svg = assetSvg(meta.category, id, color);
     const inner = svg.replace(/^.*?<svg[^>]*>/s, "").replace(/<\/svg>\s*$/s, "");
     fragments.push(inner);
   }
